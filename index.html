@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أهل القرآن - الرئيسية</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f5; color: #2c3e50; margin: 0; padding: 0; }
+        header { background-color: #1e5631; color: #fff; padding: 25px; text-align: center; border-bottom: 4px solid #a3b899; }
+        h1 { margin: 0; font-size: 2.3rem; }
+        nav { background-color: #2d7d46; text-align: center; padding: 12px; }
+        nav a { color: #fff; text-decoration: none; margin: 0 15px; font-size: 1.1rem; font-weight: bold; }
+        nav a:hover { color: #f39c12; }
+        .container { max-width: 1000px; margin: 30px auto; padding: 25px; background-color: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .interactive-card { background-color: #f9f9f9; padding: 20px; border-radius: 8px; border-right: 6px solid #1e5631; margin-bottom: 25px; text-align: center; }
+        .btn { background-color: #1e5631; color: white; border: none; padding: 10px 20px; font-size: 1.1rem; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+        .btn:hover { background-color: #2d7d46; }
+        .counter-num { font-size: 2.5rem; font-weight: bold; color: #1e5631; margin: 10px 0; }
+        footer { text-align: center; padding: 20px; background-color: #1e5631; color: white; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📖 منصة أهل القرآن الرقمية</h1>
+        <p>مَاهرٌ بِالقُرْآنِ مَعَ السَّفَرَةِ الكِرَامِ البَرَرَةِ</p>
+    </header>
+
+    <nav>
+        <a href="index.html" style="color: #f39c12;">الرئيسية والمستمع</a> | 
+        <a href="hifz.html">مصحف الحفظ التفاعلي</a> | 
+        <a href="planner.html">حاسبة الورد والخطط</a>
+    </nav>
+
+    <div class="container">
+        <h2>مرحباً بك في منصة أهل القرآن</h2>
+        <p>منصة تفاعلية مخصصة لمساعدتك على تلاوة، حفظ، وتدبر القرآن الكريم بأساليب تقنية حديثة ومبسطة.</p>
+        
+        <hr style="border: 0; height: 1px; background: #eee; margin: 30px 0;">
+
+        <!-- ميزة تفاعلية 1: المستمع الصوتي -->
+        <div class="interactive-card">
+            <h3>🎙️ المستمع القرآني التفاعلي</h3>
+            <p>اختر السورة للاستماع إليها مباشرة:</p>
+            <select id="surahSelect" style="padding: 10px; font-size: 1rem; border-radius: 5px; margin-bottom: 15px;">
+                <option value="https://server8.mp3quran.net/afs/001.mp3">الفاتحة (مشاري العفاسي)</option>
+                <option value="https://server8.mp3quran.net/afs/112.mp3">الإخلاص (مشاري العفاسي)</option>
+                <option value="https://server8.mp3quran.net/afs/113.mp3">الفلق (مشاري العفاسي)</option>
+                <option value="https://server8.mp3quran.net/afs/114.mp3">الناس (مشاري العفاسي)</option>
+            </select>
+            <br>
+            <audio id="audioPlayer" controls style="width: 80%; max-width: 400px; margin-top: 10px;"></audio>
+        </div>
+
+        <!-- ميزة تفاعلية 2: عداد الاستغفار والذكر -->
+        <div class="interactive-card">
+            <h3>📿 العداد التفاعلي لأهل القرآن</h3>
+            <p>استعن بالذكر والاستغفار لتثبيت حفظك وتنوير قلبك:</p>
+            <div class="counter-num" id="zekrCounter">0</div>
+            <button class="btn" onclick="incrementCounter()">اضغط للتسبيح / الاستغفار</button>
+            <button class="btn" onclick="resetCounter()" style="background-color: #c0392b;">إعادة تعيين</button>
+        </div>
+    </div>
+
+    <script>
+        // كود تشغيل الصوتيات تلقائياً عند التغيير
+        const select = document.getElementById('surahSelect');
+        const player = document.getElementById('audioPlayer');
+        player.src = select.value;
+        
+        select.addEventListener('change', function() {
+            player.src = this.value;
+            player.play();
+        });
+
+        // كود العداد التفاعلي
+        let count = 0;
+        function incrementCounter() {
+            count++;
+            document.getElementById('zekrCounter').innerText = count;
+        }
+        function resetCounter() {
+            count = 0;
+            document.getElementById('zekrCounter').innerText = count;
+        }
+    </script>
+
+    <footer>
+        <p>صدقة جارية - تم التطوير بكل حب لخدمة كتاب الله</p>
+    </footer>
+
+</body>
+</html>

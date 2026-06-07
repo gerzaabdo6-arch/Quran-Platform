@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أهل القرآن - لوحة الحفظ</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f5; color: #2c3e50; margin: 0; padding: 0; }
+        header { background-color: #1e5631; color: #fff; padding: 25px; text-align: center; border-bottom: 4px solid #a3b899; }
+        h1 { margin: 0; }
+        nav { background-color: #2d7d46; text-align: center; padding: 12px; }
+        nav a { color: #fff; text-decoration: none; margin: 0 15px; font-size: 1.1rem; font-weight: bold; }
+        nav a:hover { color: #f39c12; }
+        .container { max-width: 1000px; margin: 30px auto; padding: 25px; background-color: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .quran-box { background-color: #fffdf6; border: 2px dashed #2d7d46; padding: 30px; border-radius: 8px; text-align: center; font-size: 1.8rem; line-height: 2.5; margin: 20px 0; }
+        .hidden-word { background-color: #2c3e50; color: #2c3e50; cursor: pointer; border-radius: 4px; padding: 0 5px; transition: 0.2s; }
+        .hidden-word:hover { background-color: transparent; color: #2c3e50; }
+        .btn { background-color: #2d7d46; color: white; border: none; padding: 10px 20px; font-size: 1rem; border-radius: 5px; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: center; }
+        th { background-color: #1e5631; color: white; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>مصحف الحفظ التفاعلي</h1>
+        <p>أدوات ذكية لتسهيل الحفظ والمراجعة وتمكين الآيات</p>
+    </header>
+
+    <nav>
+        <a href="index.html">الرئيسية والمستمع</a> | 
+        <a href="hifz.html" style="color: #f39c12;">مصحف الحفظ التفاعلي</a> | 
+        <a href="planner.html">حاسبة الورد والخطط</a>
+    </nav>
+
+    <div class="container">
+        <h2>🧠 خاصية إخفاء الكلمات لتثبيت الحفظ</h2>
+        <p>مرر الفأرة (أو اضغط بإصبعك) فوق الكلمات المظللة باللون الداكن لتظهر لك وتتأكد من صحة تسميعك:</p>
+
+        <div class="quran-box">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <br>
+            الْحَمْدُ لِلَّهِ <span class="hidden-word">رَبِّ الْعَالَمِينَ</span> (2) 
+            الرَّحْمَٰنِ <span class="hidden-word">الرَّحِيمِ</span> (3) 
+            مَالِكِ يَوْمِ <span class="hidden-word">الدِّينِ</span> (4) 
+            إِيَّاكَ نَعْبُدُ وَإِيَّاكَ <span class="hidden-word">نَسْتَعِينُ</span> (5) 
+            اهْدِنَا الصِّرَاطَ <span class="hidden-word">الْمُسْتَقِيمَ</span> (6) 
+            صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ <span class="hidden-word">الْمَغْضُوبِ</span> عَلَيْهِمْ وَلَا <span class="hidden-word">الضَّالِّينَ</span> (7)
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #eee; margin: 40px 0;">
+
+        <h2>📝 جدول متابعة إنجازك الشخصي</h2>
+        <p>سجل السور التي قمت بإتمامها اليوم للحفاظ على حماسك:</p>
+        
+        <table id="progressTable">
+            <tr>
+                <th>اسم السورة</th>
+                <th>نوع الإنجاز</th>
+                <th>الحالة</th>
+            </tr>
+            <tr>
+                <td>سورة البقرة (الوجه 1-5)</td>
+                <td>حفظ جديد</td>
+                <td style="color: green; font-weight: bold;">✅ تم بنجاح</td>
+            </tr>
+            <tr>
+                <td>سورة آل عمران</td>
+                <td>مراجعة وتثبيت</td>
+                <td style="color: #f39c12; font-weight: bold;">⏳ جاري المراجعة</td>
+            </tr>
+        </table>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © منصة أهل القرآن</p>
+    </footer>
+
+</body>
+</html>

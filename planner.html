@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أهل القرآن - حاسبة الورد</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f5; color: #2c3e50; margin: 0; padding: 0; }
+        header { background-color: #1e5631; color: #fff; padding: 25px; text-align: center; border-bottom: 4px solid #a3b899; }
+        h1 { margin: 0; }
+        nav { background-color: #2d7d46; text-align: center; padding: 12px; }
+        nav a { color: #fff; text-decoration: none; margin: 0 15px; font-size: 1.1rem; font-weight: bold; }
+        nav a:hover { color: #f39c12; }
+        .container { max-width: 1000px; margin: 30px auto; padding: 25px; background-color: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .calculator-box { background-color: #f9f9f9; padding: 30px; border-radius: 8px; border: 1px solid #ddd; max-width: 500px; margin: 20px auto; text-align: center; }
+        input { padding: 10px; font-size: 1.1rem; width: 80%; margin-bottom: 15px; border-radius: 5px; border: 1px solid #ccc; text-align: center; }
+        .btn { background-color: #1e5631; color: white; border: none; padding: 12px 25px; font-size: 1.1rem; border-radius: 5px; cursor: pointer; width: 85%; }
+        .btn:hover { background-color: #2d7d46; }
+        .result { margin-top: 20px; font-size: 1.3rem; color: #27ae60; font-weight: bold; display: none; background: #eef9f0; padding: 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>حاسبة الورد والخطط الذكية</h1>
+        <p>خطط لختمتك القادمة بذكاء وسهولة</p>
+    </header>
+
+    <nav>
+        <a href="index.html">الرئيسية والمستمع</a> | 
+        <a href="hifz.html">مصحف الحفظ التفاعلي</a> | 
+        <a href="planner.html" style="color: #f39c12;">حاسبة الورد والخطط</a>
+    </nav>
+
+    <div class="container">
+        <h2>🧮 حاسبة الختمة التفاعلية</h2>
+        <p>أدخل عدد الأيام التي ترغب في ختم المصحف الشريف خلالها (المصحف يحتوي على 604 صفحة)، وستقوم الحاسبة الذكية بتوزيع عدد الصفحات عليك يومياً وعند كل صلاة.</p>
+
+        <div class="calculator-box">
+            <h3>كم يوماً تريد أن تستغرق الختمة؟</h3>
+            <input type="number" id="daysInput" placeholder="مثال: 30 أو 15 أو 10" min="1">
+            <button class="btn" onclick="calculateWard()">احسب وردي اليومي</button>
+
+            <div class="result" id="resultBox">
+                يجب عليك قراءة: <span id="pagesPerDay">0</span> صفحات يومياً. <br>
+                <small style="font-size: 1rem; color: #555;">(أي بمعدل <span id="pagesPerSalah">0</span> صفحات بعد كل صلاة مفروضة)</small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateWard() {
+            const days = document.getElementById('daysInput').value;
+            const resultBox = document.getElementById('resultBox');
+            
+            if(days && days > 0) {
+                const totalPages = 604;
+                const perDay = (totalPages / days).toFixed(1); // حساب الصفحات باليوم
+                const perSalah = (perDay / 5).toFixed(1); // حساب الصفحات لكل صلاة
+                
+                document.getElementById('pagesPerDay').innerText = perDay;
+                document.getElementById('pagesPerSalah').innerText = perSalah;
+                
+                resultBox.style.display = 'block'; // إظهار النتيجة
+            } else {
+                alert("الرجاء إدخال عدد أيام صحيح!");
+            }
+        }
+    </script>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © منصة أهل القرآن</p>
+    </footer>
+
+</body>
+</html>
